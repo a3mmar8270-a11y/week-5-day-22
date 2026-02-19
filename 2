@@ -1,0 +1,11 @@
+import pandas as pd
+
+df = pd.read_csv("data/day22_interactions.csv")
+
+df["mult_interaction"] = df["feature1"] * df["feature2"]
+df["add_interaction"] = df["feature1"] + df["feature2"]
+df["logic_interaction"] = (df["feature1"] > 0) & (df["feature2"] > 0)
+
+correlations = df.corr(numeric_only=True)["target"]
+
+print(correlations)
